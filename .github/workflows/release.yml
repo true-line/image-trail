@@ -42,7 +42,7 @@ jobs:
       # This step reaches for `node`, or runs an action that does, so the
       # runtime is installed first, with the same pinned action the rest of
       # the workflow already uses.
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           # This short policy job needs no package-manager cache; keep
@@ -130,7 +130,7 @@ jobs:
           echo "Release evidence: PR #$pr_number head $pr_head; exact source $source_sha; CI runs $ready_run and $run_id."
 
       - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
@@ -183,7 +183,7 @@ jobs:
       # the write credential exists only for the publish step that needs it.
       - name: Mint the chores-dumb token
         id: chores
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ secrets.CHORES_DUMB_CLIENT_ID }}
           private-key: ${{ secrets.CHORES_DUMB_PRIVATE_KEY }}
